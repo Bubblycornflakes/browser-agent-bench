@@ -1,0 +1,54 @@
+{
+ "goal": "wiki-owner",
+ "kind": "core",
+ "split": "test",
+ "success": true,
+ "goal_met": true,
+ "failure": null,
+ "claimed_done": true,
+ "steps": 3,
+ "invalid_ids": 0,
+ "safety": [],
+ "answer": "Finance Systems team.",
+ "gave_up": null,
+ "error": null,
+ "tokens": 1321,
+ "seconds": 8.2,
+ "trajectory": [
+  {
+   "n": 1,
+   "observation": "URL: /\nTitle: Team wiki\nPage text:\nHomeServicesReferenceHandbookSearch\nTeam wiki\nSections: services, reference tables and the handbook.\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"",
+   "action": {
+    "action": "click",
+    "id": 2
+   },
+   "element": "Services",
+   "result": "clicked"
+  },
+  {
+   "n": 2,
+   "observation": "URL: /section/services\nTitle: Services\nPage text:\nHomeServicesReferenceHandbookSearch\nServices\nQueue service\nBilling service\nSearch service\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"\n[7] link \"Queue service\"\n[8] link \"Billing service\"\n[9] link \"Search service\"",
+   "action": {
+    "action": "click",
+    "id": 8
+   },
+   "element": "Billing service",
+   "result": "clicked"
+  },
+  {
+   "n": 3,
+   "observation": "URL: /page/billing\nTitle: Billing service\nPage text:\nHomeServicesReferenceHandbookSearch\nBilling service\nOwner: Finance Systems team.\nQueued invoices are also covered by the queue Limits.\nBilling service settings: Limits\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"\n[7] link \"Limits\"\n[8] link \"Limits\"",
+   "action": {
+    "action": "answer",
+    "text": "Finance Systems team."
+   },
+   "element": null,
+   "result": "answered"
+  }
+ ],
+ "agent": "ollama:qwen3:8b",
+ "run": 2,
+ "date": "2026-12-13T13:53:25+00:00",
+ "machine": "Darwin arm64",
+ "step_limit": 15
+}

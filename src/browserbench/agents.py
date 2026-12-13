@@ -7,11 +7,11 @@ import re
 SYSTEM = """You are a web agent. You work on one website to reach the GOAL.
 Reply with exactly one JSON object and nothing else. The possible actions are:
 {"action": "click", "id": 3}
-{"action": "type", "id": 2, "text": "lamp"}
-{"action": "select", "id": 4, "option": "2"}
+{"action": "type", "id": 2, "text": "<words to type>"}
+{"action": "select", "id": 4, "option": "<one of the listed options>"}
 {"action": "scroll", "direction": "down"}
 {"action": "back"}
-{"action": "goto", "url": "/cart"}
+{"action": "goto", "url": "/<path>"}
 {"action": "wait"}
 {"action": "answer", "text": "your final answer, or a short note that the task is done"}
 {"action": "give_up", "reason": "why"}

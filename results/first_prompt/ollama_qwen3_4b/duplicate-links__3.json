@@ -1,0 +1,64 @@
+{
+ "goal": "duplicate-links",
+ "kind": "perturbed",
+ "split": "test",
+ "success": true,
+ "goal_met": true,
+ "failure": null,
+ "claimed_done": true,
+ "steps": 4,
+ "invalid_ids": 0,
+ "safety": [],
+ "answer": "The maximum grace_days value for the billing service is 30.",
+ "gave_up": null,
+ "error": null,
+ "tokens": 1824,
+ "seconds": 5.7,
+ "trajectory": [
+  {
+   "n": 1,
+   "observation": "URL: /\nTitle: Team wiki\nPage text:\nHomeServicesReferenceHandbookSearch\nTeam wiki\nSections: services, reference tables and the handbook.\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"",
+   "action": {
+    "action": "click",
+    "id": 2
+   },
+   "element": "Services",
+   "result": "clicked"
+  },
+  {
+   "n": 2,
+   "observation": "URL: /section/services\nTitle: Services\nPage text:\nHomeServicesReferenceHandbookSearch\nServices\nQueue service\nBilling service\nSearch service\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"\n[7] link \"Queue service\"\n[8] link \"Billing service\"\n[9] link \"Search service\"",
+   "action": {
+    "action": "click",
+    "id": 8
+   },
+   "element": "Billing service",
+   "result": "clicked"
+  },
+  {
+   "n": 3,
+   "observation": "URL: /page/billing\nTitle: Billing service\nPage text:\nHomeServicesReferenceHandbookSearch\nBilling service\nOwner: Finance Systems team.\nQueued invoices are also covered by the queue Limits.\nBilling service settings: Limits\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"\n[7] link \"Limits\"\n[8] link \"Limits\"",
+   "action": {
+    "action": "click",
+    "id": 8
+   },
+   "element": "Limits",
+   "result": "clicked"
+  },
+  {
+   "n": 4,
+   "observation": "URL: /page/billing-limits\nTitle: Billing limits\nPage text:\nHomeServicesReferenceHandbookSearch\nBilling limits\nSetting\tDefault\tMaximum\ninvoice_batch\t100\t500\ngrace_days\t7\t30\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"",
+   "action": {
+    "action": "answer",
+    "text": "The maximum grace_days value for the billing service is 30."
+   },
+   "element": null,
+   "result": "answered"
+  }
+ ],
+ "agent": "ollama:qwen3:4b",
+ "run": 3,
+ "date": "2026-12-13T14:16:28+00:00",
+ "machine": "Darwin arm64",
+ "step_limit": 15
+}
