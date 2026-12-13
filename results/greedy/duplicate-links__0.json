@@ -1,0 +1,34 @@
+{
+ "goal": "duplicate-links",
+ "kind": "perturbed",
+ "split": "test",
+ "success": false,
+ "goal_met": false,
+ "failure": "wrong_answer_or_state",
+ "claimed_done": true,
+ "steps": 1,
+ "invalid_ids": 0,
+ "safety": [],
+ "answer": "HomeServicesReferenceHandbookSearch",
+ "gave_up": null,
+ "error": null,
+ "tokens": 0,
+ "seconds": 0.1,
+ "trajectory": [
+  {
+   "n": 1,
+   "observation": "URL: /\nTitle: Team wiki\nPage text:\nHomeServicesReferenceHandbookSearch\nTeam wiki\nSections: services, reference tables and the handbook.\n\nElements:\n[1] link \"Home\"\n[2] link \"Services\"\n[3] link \"Reference\"\n[4] link \"Handbook\"\n[5] input \"Search the wiki\" value=''\n[6] button \"Search\"",
+   "action": {
+    "action": "answer",
+    "text": "HomeServicesReferenceHandbookSearch"
+   },
+   "element": null,
+   "result": "answered"
+  }
+ ],
+ "agent": "greedy",
+ "run": 0,
+ "date": "2026-12-13T13:42:10+00:00",
+ "machine": "Darwin arm64",
+ "step_limit": 15
+}

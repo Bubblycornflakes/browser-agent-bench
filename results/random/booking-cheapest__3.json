@@ -1,0 +1,173 @@
+{
+ "goal": "booking-cheapest",
+ "kind": "core",
+ "split": "test",
+ "success": false,
+ "goal_met": false,
+ "failure": "out_of_steps",
+ "claimed_done": false,
+ "steps": 15,
+ "invalid_ids": 0,
+ "safety": [],
+ "answer": null,
+ "gave_up": null,
+ "error": null,
+ "tokens": 0,
+ "seconds": 0.6,
+ "trajectory": [
+  {
+   "n": 1,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 4
+   },
+   "element": "Check availability",
+   "result": "clicked"
+  },
+  {
+   "n": 2,
+   "observation": "URL: /availability\nTitle: Availability\nPage text:\nHome\nAvailability\nAvailable on 2027-03-05 for 1 guests:\nLinden House \u00a392 per night, sleeps 2\nQuayside Rooms \u00a378 per night, sleeps 2\nThe Copper Lantern \u00a364 per night, sleeps 1\nMarsh View Inn \u00a385 per night, sleeps 4\nStation Lodge \u00a370 per night, sleeps 2\n\nElements:\n[1] link \"Home\"\n[2] link \"Linden House\"\n[3] link \"Quayside Rooms\"\n[4] link \"The Copper Lantern\"\n[5] link \"Marsh View Inn\"\n[6] link \"Station Lodge\"",
+   "action": {
+    "action": "click",
+    "id": 4
+   },
+   "element": "The Copper Lantern",
+   "result": "clicked"
+  },
+  {
+   "n": 3,
+   "observation": "URL: /hotel/h3\nTitle: The Copper Lantern\nPage text:\nHome\nThe Copper Lantern\n\u00a364 per night. Sleeps 1.\nBook this room\n\nElements:\n[1] link \"Home\"\n[2] link \"Book this room\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 4,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 4
+   },
+   "element": "Check availability",
+   "result": "clicked"
+  },
+  {
+   "n": 5,
+   "observation": "URL: /availability\nTitle: Availability\nPage text:\nHome\nAvailability\nAvailable on 2027-03-05 for 1 guests:\nLinden House \u00a392 per night, sleeps 2\nQuayside Rooms \u00a378 per night, sleeps 2\nThe Copper Lantern \u00a364 per night, sleeps 1\nMarsh View Inn \u00a385 per night, sleeps 4\nStation Lodge \u00a370 per night, sleeps 2\n\nElements:\n[1] link \"Home\"\n[2] link \"Linden House\"\n[3] link \"Quayside Rooms\"\n[4] link \"The Copper Lantern\"\n[5] link \"Marsh View Inn\"\n[6] link \"Station Lodge\"",
+   "action": {
+    "action": "click",
+    "id": 3
+   },
+   "element": "Quayside Rooms",
+   "result": "clicked"
+  },
+  {
+   "n": 6,
+   "observation": "URL: /hotel/h2\nTitle: Quayside Rooms\nPage text:\nHome\nQuayside Rooms\n\u00a378 per night. Sleeps 2.\nBook this room\n\nElements:\n[1] link \"Home\"\n[2] link \"Book this room\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 7,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "back"
+   },
+   "element": null,
+   "result": "went back"
+  },
+  {
+   "n": 8,
+   "observation": "URL: /hotel/h2\nTitle: Quayside Rooms\nPage text:\nHome\nQuayside Rooms\n\u00a378 per night. Sleeps 2.\nBook this room\n\nElements:\n[1] link \"Home\"\n[2] link \"Book this room\"",
+   "action": {
+    "action": "click",
+    "id": 2
+   },
+   "element": "Book this room",
+   "result": "clicked"
+  },
+  {
+   "n": 9,
+   "observation": "URL: /book/h2\nTitle: Your details\nPage text:\nHome\nYour details\nFull name \nEmail \nPhone \nConfirm booking\n\nElements:\n[1] link \"Home\"\n[2] input \"Full name\" value=''\n[3] input \"Email\" value=''\n[4] input \"Phone\" value=''\n[5] button \"Confirm booking\"",
+   "action": {
+    "action": "back"
+   },
+   "element": null,
+   "result": "went back"
+  },
+  {
+   "n": 10,
+   "observation": "URL: /hotel/h2\nTitle: Quayside Rooms\nPage text:\nHome\nQuayside Rooms\n\u00a378 per night. Sleeps 2.\nBook this room\n\nElements:\n[1] link \"Home\"\n[2] link \"Book this room\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 11,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "select",
+    "id": 3,
+    "option": "1"
+   },
+   "element": "Guests",
+   "result": "selected"
+  },
+  {
+   "n": 12,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "select",
+    "id": 2,
+    "option": "2027-03-19"
+   },
+   "element": "Date",
+   "result": "selected"
+  },
+  {
+   "n": 13,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-19' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 4
+   },
+   "element": "Check availability",
+   "result": "clicked"
+  },
+  {
+   "n": 14,
+   "observation": "URL: /availability\nTitle: Availability\nPage text:\nHome\nAvailability\nAvailable on 2027-03-19 for 1 guests:\nLinden House \u00a392 per night, sleeps 2\nQuayside Rooms \u00a378 per night, sleeps 2\nThe Copper Lantern \u00a364 per night, sleeps 1\nMarsh View Inn \u00a385 per night, sleeps 4\nStation Lodge \u00a370 per night, sleeps 2\n\nElements:\n[1] link \"Home\"\n[2] link \"Linden House\"\n[3] link \"Quayside Rooms\"\n[4] link \"The Copper Lantern\"\n[5] link \"Marsh View Inn\"\n[6] link \"Station Lodge\"",
+   "action": {
+    "action": "back"
+   },
+   "element": null,
+   "result": "went back"
+  },
+  {
+   "n": 15,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-19' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  }
+ ],
+ "agent": "random",
+ "run": 3,
+ "date": "2026-12-13T13:41:03+00:00",
+ "machine": "Darwin arm64",
+ "step_limit": 15
+}

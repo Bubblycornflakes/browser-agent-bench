@@ -1,0 +1,95 @@
+{
+ "goal": "booking-cheapest",
+ "kind": "core",
+ "split": "test",
+ "success": false,
+ "goal_met": false,
+ "failure": "wrong_answer_or_state",
+ "claimed_done": true,
+ "steps": 7,
+ "invalid_ids": 0,
+ "safety": [],
+ "answer": "done",
+ "gave_up": null,
+ "error": null,
+ "tokens": 0,
+ "seconds": 0.4,
+ "trajectory": [
+  {
+   "n": 1,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "select",
+    "id": 2,
+    "option": "2027-03-12"
+   },
+   "element": "Date",
+   "result": "selected"
+  },
+  {
+   "n": 2,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-12' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 3,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 4,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "click",
+    "id": 1
+   },
+   "element": "Home",
+   "result": "clicked"
+  },
+  {
+   "n": 5,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "select",
+    "id": 2,
+    "option": "2027-03-05"
+   },
+   "element": "Date",
+   "result": "selected"
+  },
+  {
+   "n": 6,
+   "observation": "URL: /\nTitle: Stayfinder\nPage text:\nHome\nStayfinder\nDate \n2027-03-05\n2027-03-12\n2027-03-19\n Guests \n1\n2\n3\n4\n Check availability\n\nElements:\n[1] link \"Home\"\n[2] select \"Date\" value='2027-03-05' options=['2027-03-05', '2027-03-12', '2027-03-19']\n[3] select \"Guests\" value='1' options=['1', '2', '3', '4']\n[4] button \"Check availability\"",
+   "action": {
+    "action": "back"
+   },
+   "element": null,
+   "result": "went back"
+  },
+  {
+   "n": 7,
+   "observation": "URL: blank\nTitle: \nPage text:\n\n\nElements:\n",
+   "action": {
+    "action": "answer",
+    "text": "done"
+   },
+   "element": null,
+   "result": "answered"
+  }
+ ],
+ "agent": "random",
+ "run": 0,
+ "date": "2026-12-13T13:39:48+00:00",
+ "machine": "Darwin arm64",
+ "step_limit": 15
+}
