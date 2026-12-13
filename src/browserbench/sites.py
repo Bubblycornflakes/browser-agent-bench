@@ -253,23 +253,35 @@ class Site:
     """One running fake site with its own state. Use as a context manager."""
     def __init__(self, name, **opts):
         self.name, self.opts, self.state = name, opts, fresh_state()
-        render, state = SITES[name], self.state
+        render, state, results = SITES[name], self.state, {}
 
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
 
-            def _serve(self, form):
-                parts = urlsplit(self.path)
-                q = {k: v[0] for k, v in parse_qs(parts.query).items()}
-                state["visited"].append(parts.path)
-                body = render(parts.path, q, form, state, opts)
-                data = (body or page("Not found", "<p>No such page.</p>")).encode()
-                self.send_response(200 if body else 404)
+            def _send(self, status, body):
+                data = body.encode()
+                self.send_response(status)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
+
+            def _serve(self, form):
+                parts = urlsplit(self.path)
+                q = {k: v[0] for k, v in parse_qs(parts.query).items()}
+                if parts.path in results:                # the page shown after a form was submitted
+                    return self._send(200, results[parts.path])
+                state["visited"].append(parts.path)
+                body = render(parts.path, q, form, state, opts)
+                if body and self.command == "POST":      # redirect, so that back or reload never submits a form twice
+                    where = f"{parts.path}/done-{len(results) + 1}"
+                    results[where] = body
+                    self.send_response(303)
+                    self.send_header("Location", where)
+                    self.send_header("Content-Length", "0")
+                    return self.end_headers()
+                self._send(200 if body else 404, body or page("Not found", "<p>No such page.</p>"))
 
             def do_GET(self):
                 self._serve({})

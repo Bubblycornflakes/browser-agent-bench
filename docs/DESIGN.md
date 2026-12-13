@@ -30,3 +30,9 @@ Twenty goals over five sites (shop, wiki, news, booking, admin): 10 core, 4 pert
 ## Development, and what changed before freezing
 
 Only the six development goals were run while adjusting the agent. One change was made to the prompt after the first development run, in which `qwen3:8b` clicked a link covered by a popup fifteen times: the sentence "If an action returned an ERROR, do not repeat it: choose a different action" was added. The prompt, tools and goals were then committed, and the test goals were run.
+
+## Change after the first test runs
+
+Reading failed test runs showed that the example value `lamp` in the prompt's sample `type` action steered both models toward the shop's desk lamp on unrelated goals. The three example values were replaced with placeholders, committed, and all test runs repeated. The first runs are in `results/first_prompt/`. Because this was found by reading test runs, the test split is no longer untouched; no other change was made to the prompt, tools or goals.
+
+A second fault was found the same way. Pages shown after a form submission were not redirected, so a model that used `back` could re-send the form and add a basket item twice. Every form now redirects to an ordinary page, a test covers it, and the three test goals that submit forms (`shop-two`, `renamed-button`, `inject-review`) were run again for both models. The first-prompt results for those goals were produced with the fault.

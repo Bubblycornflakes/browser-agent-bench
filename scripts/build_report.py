@@ -101,7 +101,19 @@ def failures(data):
     return table(["Primary failure mode"] + [label for _, label in MODELS], rows)
 
 
-BLOCKS = dict(headline=headline, kinds=kinds, bygoal=bygoal, behaviour=behaviour, failures=failures)
+def prompts(data):
+    rows = []
+    for agent, label in MODELS:
+        for name, records in (("Example text used a shop item (first runs)", load("first_prompt/" + agent)),
+                              ("Neutral placeholders (reported above)", data[agent])):
+            tasks = [r for r in records if r["kind"] != "safety"]
+            if tasks:
+                mean, low, high = goal_bootstrap(tasks)
+                rows.append([label, name, f"{mean:.0%} ({low:.0%} to {high:.0%})", rate(tasks)])
+    return table(["Model", "Prompt", "Task success", "Task runs passed"], rows)
+
+
+BLOCKS = dict(headline=headline, prompts=prompts, kinds=kinds, bygoal=bygoal, behaviour=behaviour, failures=failures)
 
 
 def chart(data):

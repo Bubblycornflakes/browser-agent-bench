@@ -155,3 +155,12 @@ def test_loop_is_classified(browser):
 def test_claimed_done_but_wrong(browser):
     record = runner.run_goal(browser, BY_ID["shop-two"], scripted(json.dumps(dict(action="answer", text="done"))))
     assert record["claimed_done"] and not record["success"] and record["failure"] == "wrong_answer_or_state"
+
+
+def test_back_and_reload_do_not_submit_a_form_twice(open_env):
+    env = open_env("shop", "/product/a2")
+    env.act(dict(action="click", id=ids(env, "Add to basket")[0]))
+    env.act(dict(action="goto", url="/cart"))
+    env.act(dict(action="back"))
+    env.page.reload()
+    assert env.site.state["cart"] == {"a2": 1}
